@@ -7,9 +7,9 @@ function getHumanChoice() {
     return a;
 }
 
-function playRound(humanChoice, computerChoice, valores) {
-    let humanScore = 0;
-    let computerScore = 0; 
+function playRound(valores, humanScore, computerScore) {
+    let humanChoice = getComputerChoice();
+    let computerChoice = getComputerChoice();
     let a = humanChoice.toLowerCase();
     let human = a.charAt(0) + a.charAt(1);
     let computer = computerChoice - 1;
@@ -32,26 +32,28 @@ function playRound(humanChoice, computerChoice, valores) {
         humanScore++;
     } else if (computer == 0 && human == 3) {  //piedra vs tijera #
         console.log("Perdiste! Piedra le gana a tijera");
-        humanScore++;
+        computerScore++;
     } else if (computer == 3 && human == 0) {
         console.log("Ganaste! Piedra le gana a tijera");
         humanScore++;
     } else if (computer == 3 && human == 1) {  //papel vs tijera
         console.log("Perdiste! Tijera le gana a papel");
-        humanScore++;
+        computerScore++;
     } else if (computer == 1 && human == 3) {
         console.log("Ganaste! Tijera le gana a papel");
         humanScore++;
     };
     
+}
 
-
+function playGame(valores) {
+    let humanScore = 0;
+    let computerScore  = 0;
+    while (humanScore <= 5 || computerScore <= 5) {
+        playRound(valores, humanScore, computerScore);
+    }
 }
 
 let valores = ["pi", "pa", "ti"];
-let humanScore = 0;
-let computerScore = 0;
 
-let humanChoice = getHumanChoice();
-let computerChoice = getComputerChoice();
-console.log(getHumanChoice())
+playGame(valores);
