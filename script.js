@@ -2,46 +2,54 @@ function getComputerChoice() {
     return Math.round(Math.random() * (3 - 1) + 1);
 }
 
-function getHumanChoice() {
-    let a = prompt("What is your choice?");
-    return a;
-}
-
-function playRound(valores, humanScore, computerScore) {
-    let humanChoice = getComputerChoice();
-    let computerChoice = getComputerChoice();
+function getHumanChoice(valores) {
+    let humanChoice = prompt("What is your choice?");
     let a = humanChoice.toLowerCase();
     let human = a.charAt(0) + a.charAt(1);
-    let computer = computerChoice - 1;
 
     if (human == valores[0]) {
         human = 0;
     } else if (human == valores[1]) {
         human = 1;
-    } else if (b == valores[2]) {
+    } else if (human == valores[2]) {
         human = 2;
     }
+
+    return human;
+}
+
+function playRound(valores, humanScore, computerScore) {
+    let human = getHumanChoice(valores);
+    let computerChoice = getComputerChoice();
+    let computer = computerChoice - 1;
+    let winner;
 
     if (human == computer) {
         console.log("Eligieron la misma opcion! Empate");
     } else if (human == 0 && computer == 1) {   //papel vs piedra #
         console.log("Perdiste! Papel le gana a Piedra");
-        computerScore++;
+        winner = "r";
+        return winner;
     } else if (computer == 0 && human == 1) {
         console.log("Ganaste! Papel le gana a Piedra");
-        humanScore++;
-    } else if (computer == 0 && human == 3) {  //piedra vs tijera #
+        winner = "h";
+        return winner;
+    } else if (computer == 0 && human == 2) {  //piedra vs tijera #
         console.log("Perdiste! Piedra le gana a tijera");
-        computerScore++;
-    } else if (computer == 3 && human == 0) {
+        winner = "r";
+        return winner;
+    } else if (computer == 2 && human == 0) {
         console.log("Ganaste! Piedra le gana a tijera");
-        humanScore++;
-    } else if (computer == 3 && human == 1) {  //papel vs tijera
+        winner = "h";
+        return winner;
+    } else if (computer == 2 && human == 1) {  //papel vs tijera
         console.log("Perdiste! Tijera le gana a papel");
-        computerScore++;
-    } else if (computer == 1 && human == 3) {
+        winner = "r";
+        return winner;
+    } else if (computer == 1 && human == 2) {
         console.log("Ganaste! Tijera le gana a papel");
-        humanScore++;
+        winner = "h";
+        return winner;
     };
     
 }
@@ -49,8 +57,19 @@ function playRound(valores, humanScore, computerScore) {
 function playGame(valores) {
     let humanScore = 0;
     let computerScore  = 0;
-    while (humanScore == 5 || computerScore == 5) {
-        playRound(valores, humanScore, computerScore);
+    while (humanScore < 5 && computerScore < 5) {
+        let winner = playRound(valores, humanScore, computerScore);
+        if (winner == "h") {
+            humanScore++;
+        } else {
+            computerScore++;
+        }
+    }
+
+    if (humanScore == 5) {
+        console.log("Felicitaciones! Has ganado");
+    } else {
+        console.log("Perdiste!")
     }
 }
 
