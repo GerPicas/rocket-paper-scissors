@@ -49,7 +49,7 @@ function playRound(valores, humanScore, computerScore) {
 function playGame(valores) {
     let humanScore = 0;
     let computerScore  = 0;
-    while (humanScore <= 5 || computerScore <= 5) {
+    while (humanScore == 5 || computerScore == 5) {
         playRound(valores, humanScore, computerScore);
     }
 }
